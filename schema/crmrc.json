@@ -1,0 +1,103 @@
+{
+    "$schema": "http://json-schema.org/draft-07/schema#",
+    "additionalProperties": false,
+    "definitions": {
+        "OwnerConfig": {
+            "additionalProperties": false,
+            "description": "Owner configuration",
+            "properties": {
+                "email": {
+                    "type": "string"
+                },
+                "name": {
+                    "type": "string"
+                },
+                "slug": {
+                    "type": "string"
+                }
+            },
+            "required": [
+                "name",
+                "slug"
+            ],
+            "type": "object"
+        },
+        "PipelineConfig": {
+            "additionalProperties": false,
+            "description": "Pipeline configuration",
+            "properties": {
+                "defaultOwners": {
+                    "items": {
+                        "type": "string"
+                    },
+                    "type": "array"
+                },
+                "stages": {
+                    "items": {
+                        "type": "string"
+                    },
+                    "type": "array"
+                },
+                "type": {
+                    "$ref": "#/definitions/PipelineType"
+                },
+                "valueFormat": {
+                    "enum": [
+                        "M",
+                        "k",
+                        "number"
+                    ],
+                    "type": "string"
+                }
+            },
+            "required": [
+                "defaultOwners",
+                "stages",
+                "type"
+            ],
+            "type": "object"
+        },
+        "PipelineType": {
+            "description": "Pipeline types supported by the system",
+            "enum": [
+                "marketing",
+                "partnership",
+                "sales"
+            ],
+            "type": "string"
+        }
+    },
+    "description": "Repository configuration (.crmrc.json)",
+    "properties": {
+        "defaultPipelineType": {
+            "description": "Pipeline types supported by the system",
+            "enum": [
+                "marketing",
+                "partnership",
+                "sales"
+            ],
+            "type": "string"
+        },
+        "owners": {
+            "items": {
+                "$ref": "#/definitions/OwnerConfig"
+            },
+            "type": "array"
+        },
+        "pipelines": {
+            "items": {
+                "$ref": "#/definitions/PipelineConfig"
+            },
+            "type": "array"
+        },
+        "version": {
+            "type": "string"
+        }
+    },
+    "required": [
+        "pipelines",
+        "version"
+    ],
+    "type": "object"
+}
+
